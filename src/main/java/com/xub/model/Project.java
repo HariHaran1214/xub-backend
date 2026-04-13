@@ -38,7 +38,7 @@ public class Project {
     private Long fundRequired;
 
     @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "project_status")
+    @Column
     @Builder.Default
     private ProjectStatus status = ProjectStatus.DRAFT;
 

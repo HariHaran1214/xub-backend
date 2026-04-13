@@ -26,7 +26,7 @@ public class Subscription {
     private User investor;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "subscription_plan")
+    @Column(nullable = false)
     private SubscriptionPlan plan;
 
     @Column(name = "razorpay_subscription_id")
@@ -40,7 +40,7 @@ public class Subscription {
     private ZonedDateTime endDate;
 
     @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "subscription_status")
+    @Column
     @Builder.Default
     private SubscriptionStatus status = SubscriptionStatus.ACTIVE;
 

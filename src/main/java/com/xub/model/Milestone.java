@@ -35,7 +35,7 @@ public class Milestone {
     private Long fundAmount = 0L;
 
     @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "milestone_status")
+    @Column
     @Builder.Default
     private MilestoneStatus status = MilestoneStatus.PENDING;
 
