@@ -36,6 +36,13 @@ public class Notification {
     @Builder.Default
     private Boolean isRead = false;
 
+    @Column(length = 20)
+    @Builder.Default
+    private String priority = "INFO";
+
+    @Column(name = "action_url", length = 500)
+    private String actionUrl;
+
     @CreationTimestamp
     @Column(name = "created_at")
     private ZonedDateTime createdAt;

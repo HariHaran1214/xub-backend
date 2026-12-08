@@ -14,6 +14,11 @@ import java.util.List;
 public class InvestorDashboardResponse {
     private Long portfolioValue;
     private Long totalInvested;
+    private Long capitalInEscrow;
+    private Long capitalReleased;
+    private Double projectedRoi;
+    private String subscriptionPlan;
+    private String subscriptionExpiry;
     private Long activeInvestments;
     private Long pendingApprovals;
     private Double monthlyChangePercent;

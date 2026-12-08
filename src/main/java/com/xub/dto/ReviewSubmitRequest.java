@@ -20,6 +20,12 @@ public class ReviewSubmitRequest {
     private String marketFit;
     private String recommendation;
 
+    private Integer marketFitScore;
+    private Integer technicalFeasibilityScore;
+    private Integer teamReadinessScore;
+    private Integer financialRealismScore;
+    private String verdict; // APPROVE, REQUEST_REVISION, REJECT
+
     @NotNull(message = "Approval decision is required")
     private Boolean approved;
 }

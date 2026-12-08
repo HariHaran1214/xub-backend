@@ -37,7 +37,7 @@ public class Investment {
     private Long escrowReleased;
 
     @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "investment_status")
+    @Column(length = 50)
     @Builder.Default
     private InvestmentStatus status = InvestmentStatus.ACTIVE;
 

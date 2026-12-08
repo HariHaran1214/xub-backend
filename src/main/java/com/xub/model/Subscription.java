@@ -40,9 +40,16 @@ public class Subscription {
     private ZonedDateTime endDate;
 
     @Enumerated(EnumType.STRING)
-    @Column
+    @Column(length = 50)
     @Builder.Default
     private SubscriptionStatus status = SubscriptionStatus.ACTIVE;
+
+    @Column(name = "amount_paid")
+    @Builder.Default
+    private Long amountPaid = 0L;
+
+    @Column(name = "razorpay_payment_id")
+    private String razorpayPaymentId;
 
     @CreationTimestamp
     @Column(name = "created_at")

@@ -41,6 +41,13 @@ public class ExpertProfile {
     @JdbcTypeCode(SqlTypes.ARRAY)
     private List<String> badges;
 
+    @Column(columnDefinition = "TEXT")
+    private String credentials;
+
+    @Column(name = "avg_turnaround_hours")
+    @Builder.Default
+    private Integer avgTurnaroundHours = 24;
+
     @CreationTimestamp
     @Column(name = "created_at")
     private ZonedDateTime createdAt;

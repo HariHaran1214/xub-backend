@@ -28,6 +28,9 @@ public class IdeatorProfile {
     @Column(name = "sector_expertise")
     private String sectorExpertise;
 
+    @Column(name = "idea_stage", length = 50)
+    private String ideaStage;
+
     @CreationTimestamp
     @Column(name = "created_at")
     private ZonedDateTime createdAt;

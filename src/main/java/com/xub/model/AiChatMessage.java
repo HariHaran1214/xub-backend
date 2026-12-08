@@ -25,7 +25,7 @@ public class AiChatMessage {
     private AiChatSession session;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "chat_message_role")
+    @Column(nullable = false, length = 50)
     private ChatMessageRole role;
 
     @Column(nullable = false, columnDefinition = "TEXT")

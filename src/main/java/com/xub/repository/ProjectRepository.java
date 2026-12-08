@@ -25,4 +25,9 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     List<Project> findPendingExpertReview();
 
     List<Project> findByStatusAndExpert_Id(ProjectStatus status, Long expertId);
+
+    long countByStatusIn(List<ProjectStatus> statuses);
+
+    @Query("SELECT p FROM Project p WHERE p.status IN ('APPROVED', 'FUNDED', 'IN_PROGRESS', 'COMPLETED') ORDER BY p.createdAt DESC")
+    List<Project> findMarketplaceProjects();
 }

@@ -11,5 +11,7 @@ import java.util.List;
 public interface MilestoneRepository extends JpaRepository<Milestone, Long> {
     List<Milestone> findByProject_Id(Long projectId);
 
+    List<Milestone> findByProject_IdOrderByIdAsc(Long projectId);
+
     List<Milestone> findByProject_IdAndStatus(Long projectId, MilestoneStatus status);
 }

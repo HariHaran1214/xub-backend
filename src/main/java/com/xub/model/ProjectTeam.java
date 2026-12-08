@@ -34,7 +34,7 @@ public class ProjectTeam {
     private Long budget = 0L;
 
     @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "team_member_status")
+    @Column(length = 50)
     @Builder.Default
     private TeamMemberStatus status = TeamMemberStatus.INVITED;
 

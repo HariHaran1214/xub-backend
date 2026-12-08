@@ -39,7 +39,7 @@ public class Earning {
     private Long netAmount;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "earning_type")
+    @Column(nullable = false, length = 50)
     private EarningType type;
 
     @CreationTimestamp

@@ -16,9 +16,13 @@ public class PendingReviewDto {
     private String projectTitle;
     private String sector;
     private String description;
+    private String targetMarket;
+    private Integer timelineMonths;
     private Long fundRequired;
     private Integer aiScore;
     private String aiSummary;
+    private String aiValidationReport;
     private String ideatorName;
+    private Long slaHoursRemaining;
     private ZonedDateTime submittedAt;
 }

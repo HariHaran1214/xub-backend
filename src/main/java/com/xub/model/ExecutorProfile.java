@@ -45,6 +45,17 @@ public class ExecutorProfile {
     @Builder.Default
     private Integer completedProjects = 0;
 
+    @Column(columnDefinition = "TEXT")
+    private String bio;
+
+    @Column(name = "domain_preference")
+    private String domainPreference;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "skill_gaps", columnDefinition = "jsonb")
+    @Builder.Default
+    private String skillGaps = "[]";
+
     @CreationTimestamp
     @Column(name = "created_at")
     private ZonedDateTime createdAt;

@@ -9,6 +9,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.type.SqlTypes;
 
 import java.time.ZonedDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "tasks")
@@ -38,13 +39,24 @@ public class Task {
     @Column(nullable = false, length = 500)
     private String title;
 
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Column(name = "estimated_hours")
+    @Builder.Default
+    private Integer estimatedHours = 8;
+
+    @Column(name = "required_skills", columnDefinition = "TEXT[]")
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    private List<String> requiredSkills;
+
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     @Builder.Default
     private String steps = "[]";
 
     @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "task_status")
+    @Column(length = 50)
     @Builder.Default
     private TaskStatus status = TaskStatus.TODO;
 

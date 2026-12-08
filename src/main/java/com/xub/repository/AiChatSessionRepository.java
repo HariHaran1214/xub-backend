@@ -14,4 +14,6 @@ public interface AiChatSessionRepository extends JpaRepository<AiChatSession, Lo
     List<AiChatSession> findByUser_IdAndSessionType(Long userId, ChatSessionType type);
 
     List<AiChatSession> findByProject_Id(Long projectId);
+
+    List<AiChatSession> findBySharedWithExpertTrueOrderByUpdatedAtDesc();
 }

@@ -17,5 +17,7 @@ public class NotificationDto {
     private String title;
     private String message;
     private Boolean isRead;
+    private String priority;
+    private String actionUrl;
     private ZonedDateTime createdAt;
 }

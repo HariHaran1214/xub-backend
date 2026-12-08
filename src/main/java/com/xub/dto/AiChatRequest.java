@@ -10,4 +10,5 @@ public class AiChatRequest {
     @NotBlank(message = "Message is required")
     private String message;
     private String sessionType; // RESEARCH or DEVELOPMENT
+    private String attachmentContext;
 }

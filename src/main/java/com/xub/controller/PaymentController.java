@@ -2,10 +2,10 @@ package com.xub.controller;
 
 import com.xub.dto.ApiResponse;
 import com.xub.dto.SubscriptionCreateRequest;
+import com.xub.exception.ResourceNotFoundException;
 import com.xub.model.User;
 import com.xub.repository.UserRepository;
 import com.xub.service.PaymentService;
-import com.xub.exception.ResourceNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -26,17 +26,34 @@ public class PaymentController {
     public ResponseEntity<ApiResponse<Map<String, Object>>> createSubscription(
             Authentication auth,
             @Valid @RequestBody SubscriptionCreateRequest request) {
-        User user = userRepository.findByEmail(auth.getName())
-                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        User user = getUser(auth);
         Map<String, Object> result = paymentService.createSubscription(user.getId(), request.getPlan());
         return ResponseEntity.ok(ApiResponse.success("Subscription created", result));
+    }
+
+    @GetMapping("/subscription/current")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> getCurrentSubscription(Authentication auth) {
+        User user = getUser(auth);
+        return ResponseEntity.ok(ApiResponse.success(paymentService.getCurrentSubscription(user.getId())));
+    }
+
+    @PostMapping("/subscription/cancel")
+    public ResponseEntity<ApiResponse<Void>> cancelSubscription(Authentication auth) {
+        User user = getUser(auth);
+        paymentService.cancelSubscription(user.getId());
+        return ResponseEntity.ok(ApiResponse.success("Subscription cancelled", null));
     }
 
     @PostMapping("/webhook")
     public ResponseEntity<String> handleWebhook(
             @RequestBody String payload,
-            @RequestHeader("X-Razorpay-Signature") String signature) {
+            @RequestHeader(value = "X-Razorpay-Signature", required = false) String signature) {
         paymentService.handleWebhook(payload, signature);
         return ResponseEntity.ok("OK");
+    }
+
+    private User getUser(Authentication auth) {
+        return userRepository.findByEmail(auth.getName())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
     }
 }

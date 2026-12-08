@@ -23,10 +23,15 @@ public class RegisterRequest {
     @NotNull(message = "Role is required")
     private UserRole role;
 
-    // Optional profile fields
+    // Optional profile & onboarding fields
+    private String phone;
     private String bio;
     private String sectorExpertise;
+    private String ideaStage;
     private String specialization;
     private String experienceLevel;
+    private String portfolioUrl;
+    private String investmentRange;
+    private String[] sectorsOfInterest;
     private String[] skills;
 }

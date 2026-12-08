@@ -32,7 +32,7 @@ public class AiChatSession {
     private Project project;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "session_type", nullable = false, columnDefinition = "chat_session_type")
+    @Column(name = "session_type", nullable = false, length = 50)
     private ChatSessionType sessionType;
 
     @Column(length = 500)
