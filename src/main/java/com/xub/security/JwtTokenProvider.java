@@ -9,6 +9,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -27,7 +29,20 @@ public class JwtTokenProvider {
     private long refreshTokenExpiryMs;
 
     private SecretKey getSigningKey() {
-        byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
+        byte[] keyBytes;
+        try {
+            keyBytes = Decoders.BASE64.decode(jwtSecret);
+        } catch (Exception ignored) {
+            keyBytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
+        }
+        if (keyBytes.length < 32) {
+            try {
+                keyBytes = MessageDigest.getInstance("SHA-256")
+                        .digest(jwtSecret.getBytes(StandardCharsets.UTF_8));
+            } catch (Exception ex) {
+                throw new IllegalStateException("Unable to derive 256-bit JWT key", ex);
+            }
+        }
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
